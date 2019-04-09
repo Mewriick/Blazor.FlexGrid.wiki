@@ -2,7 +2,8 @@
 
 To the server side are sended **FilterDefinitions**. For proper receiving **FilterDefinitions** you have to create enum which use **Blazor.FlexGrid**.
 
-`[Flags]
+```
+[Flags]
 public enum FilterOperation
 {
 	None = 0,
@@ -15,22 +16,22 @@ public enum FilterOperation
 	Contains = 64,
 	StartsWith = 128,
 	EndsWith = 256
-}`
+}
+```
 
 Next you need create **FilterDefinition** object
 
-`public class FilterDefinition`
-`{`
-  `public string ColumnName { g
-et; set; }`
-  `public object Value {
- get; set; }`
-  `public FilterOperation FilterOperation {` get; set; }`
-`}`
-
+```
+public class FilterDefinition
+{
+  public string ColumnName { get; set; }
+  public object Value { get; set; }
+  public FilterOperation FilterOperation { get; set; }
+}
+```
 And last thing to do is create proper action methond in controller. Because **LazyTableDataSet** use for GET method
 paging and sorting params for method with paging and sorting params with **FilterDefinitions** is usion> filters)
-`
+```
 [HttpPost("[action]")]
 public IActionResult WeatherForecasts(
 	[FromQuery] int pageNumber,
@@ -39,4 +40,4 @@ public IActionResult WeatherForecasts(
 	[FromBody] IEnumerable<FilterDefinition> filters)
 {
 }
-`
+```
