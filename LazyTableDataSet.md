@@ -40,3 +40,5 @@ public IActionResult WeatherForecasts(
 {
 }
 ```
+
+Both methods must have same name.
