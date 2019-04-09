@@ -29,7 +29,7 @@ public class FilterDefinition
   public FilterOperation FilterOperation { get; set; }
 }
 ```
-And last thing puy must create proper action methond in controller in server. Because **LazyTableDataSet** use for paging and sorting params GET method, you must use POST method for paging and sorting params with **FilterDefinitions**  
+And last thing puy must create proper action methond in controller in server. Because **LazyTableDataSet** use for paging and sorting params GET method, you must use POST method for paging and sorting params with **FilterDefinitions** param
 ```
 [HttpPost("[action]")]
 public IActionResult WeatherForecasts(
