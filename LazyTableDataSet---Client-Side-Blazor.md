@@ -1,6 +1,6 @@
 # Filtering
 
-To the server side are sended **FilterDefinitions**. For proper receiving **FilterDefinitions** you have to create enum which use **Blazor.FlexGrid**.
+To the server side are sended **FilterDefinitions**. For proper receiving **FilterDefinitions** you have to create enum which use **Blazor.FlexGrid** (You can also use types from FlexGrid nuget).
 
 ```
 [Flags]
