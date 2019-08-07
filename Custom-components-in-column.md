@@ -1,4 +1,3 @@
-# Custom components in column
 ## Edit column template
 
 You can define **`RenderFragment`** which is renderer into column when inline editing is on for item in grid. You can configure it by two ways. For notifying the FlexGrid that in custom component value is changed you can use **`EditContext`** object which have method **`NotifyValueHasChanged`**.
