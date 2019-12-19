@@ -15,11 +15,12 @@ Func<EditColumnContext, RenderFragment<WeatherForecast>> weatherSummaryEdit =
 			 .OpenElement(HtmlTagNames.Input, "edit-text-field")
 			 .AddAttribute(HtmlAttributes.Type, "text")
 			 .AddAttribute(HtmlAttributes.Value, weather.Summary)
-			 .AddAttribute(HtmlJSEvents.OnChange,
-				 BindMethods.SetValueHandler(delegate (string __value)
-				 {
-					 context.NotifyValueHasChanged($"{__value}_CustomEdit");
-				 }, weather.Summary?.ToString() ?? string.Empty)
+                        .AddAttribute(HtmlJSEvents.OnChange, EventCallback.Factory.Create(this,
+                           (ChangeEventArgs e) =>
+                           {
+                               context.NotifyValueHasChanged($"{BindConverterExtensions
+                                       .ConvertTo(e.Value, string.Empty)}_CustomEdit");
+                           })
 			 )
 			 .CloseElement()
 			 .CloseElement();
